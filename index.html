@@ -37,7 +37,7 @@
   --font-display: "Unbounded", system-ui, sans-serif;
   --font-body: "Familjen Grotesk", system-ui, sans-serif;
 
-  --spin-duration: 5s;
+  --spin-duration: 5.5s;
   --ease-out-smooth: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -825,9 +825,10 @@ button {
    Уважение к prefers-reduced-motion
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  :root {
-    --spin-duration: 0.6s;
-  }
+  /* --spin-duration сюда намеренно не попадает: вращение колеса — это не
+     декоративная анимация, а сам результат розыгрыша. На части телефонов
+     Reduce Motion включён по умолчанию, и укороченный спин выглядел как
+     баг — колесо "прыгало" на исход почти без вращения */
 
   .app-header,
   .wheel-section,
@@ -1068,7 +1069,7 @@ const SECTOR_COLORS = [
 
 const LIGHT_COUNT = 18; // лампочек по ободу колеса
 const SPIN_EXTRA_TURNS = 5; // полных оборотов перед остановкой
-const SPIN_DURATION_MS = 5000; // должно совпадать с --spin-duration в style.css
+const SPIN_DURATION_MS = 5500; // должно совпадать с --spin-duration в style.css
 const DENSE_THRESHOLD = 10; // с какого числа секторов уменьшаем иконки и шрифт
 
 const ROUNDS = [
